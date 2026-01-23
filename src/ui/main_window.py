@@ -7,6 +7,7 @@ mod management, load order visualization, and deployment controls.
 import logging
 import threading
 import tkinter as tk
+from functools import partial
 from pathlib import Path
 from tkinter import filedialog, messagebox, scrolledtext
 
@@ -20,7 +21,6 @@ from src.ui.pixel_theme import PixelTheme
 from src.utils.backup import BackupManager
 from src.utils.config_manager import ConfigManager
 from src.utils.game_detector import GameDetector
-
 
 logger = logging.getLogger(__name__)
 
@@ -385,7 +385,7 @@ class MainWindow:
                 except Exception as e:
                     logger.error(f"Scan failed: {e}")
                     error_msg = str(e)
-                    self.root.after(0, lambda msg=error_msg: self._show_error("Scan Failed", msg))
+                    self.root.after(0, partial(self._show_error, "Scan Failed", error_msg))
                     self.root.after(0, lambda: self._update_status("Scan failed", 0.0))
 
             thread = threading.Thread(target=scan_thread, daemon=True)
@@ -507,7 +507,7 @@ class MainWindow:
             except Exception as e:
                 logger.error(f"Deployment failed: {e}")
                 error_msg = str(e)
-                self.root.after(0, lambda msg=error_msg: self._show_error("Deployment Failed", msg))
+                self.root.after(0, partial(self._show_error, "Deployment Failed", error_msg))
                 self.root.after(0, lambda: self._update_status("Deployment failed", 0.0))
 
         thread = threading.Thread(target=deploy_thread, daemon=True)
