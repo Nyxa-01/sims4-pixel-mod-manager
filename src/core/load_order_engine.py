@@ -286,8 +286,8 @@ class LoadOrderEngine:
         # Validate prefix format
         for item in path.iterdir():
             if item.is_dir() and not PREFIX_PATTERN.match(item.name):
-                # Skip if it's a script file directory or special folder
-                if item.name not in ["__pycache__", ".git"]:
+                # Skip known slot folders, script file directories, or special folders
+                if item.name not in ["__pycache__", ".git"] and item.name not in valid_slots:
                     warnings.append(f"Invalid prefix format: {item.name}")
 
         is_valid = len(warnings) == 0

@@ -102,9 +102,9 @@ class BackupManager:
                 recovery_hint="Check permissions",
             ) from e
 
-        # Generate timestamped filename
+        # Generate timestamped filename with microseconds for uniqueness
         timestamp = datetime.now()
-        filename = f"backup_{timestamp.strftime('%Y-%m-%d_%H%M%S')}.zip"
+        filename = f"backup_{timestamp.strftime('%Y-%m-%d_%H%M%S_%f')}.zip"
         backup_path = backup_dir / filename
         temp_path = backup_dir / f"{filename}.tmp"
 
@@ -301,9 +301,13 @@ class BackupManager:
 
         for backup_file in backup_dir.glob("backup_*.zip"):
             try:
-                # Parse timestamp from filename
+                # Parse timestamp from filename (supports both old and new format)
                 timestamp_str = backup_file.stem.replace("backup_", "")
-                timestamp = datetime.strptime(timestamp_str, "%Y-%m-%d_%H%M%S")
+                # Try new format with microseconds first, then old format
+                try:
+                    timestamp = datetime.strptime(timestamp_str, "%Y-%m-%d_%H%M%S_%f")
+                except ValueError:
+                    timestamp = datetime.strptime(timestamp_str, "%Y-%m-%d_%H%M%S")
 
                 # Get file size
                 size_mb = round(backup_file.stat().st_size / (1024 * 1024), 2)
@@ -410,16 +414,16 @@ class BackupManager:
                     return (False, "Manifest has invalid structure")
 
                 # Verify each file's CRC32 hash
-                for file_info in manifest.get("files", []):
-                    filepath = file_info["path"]
-                    expected_crc = file_info["crc32"]
-
+                # Manifest format: {"files": {"relative_path": "hex_crc32", ...}}
+                files_dict = manifest.get("files", {})
+                for filepath, expected_crc_hex in files_dict.items():
                     if filepath not in zf.namelist():
                         return (False, f"Missing file in backup: {filepath}")
 
                     # Calculate actual CRC32
                     file_data = zf.read(filepath)
                     actual_crc = zlib.crc32(file_data) & 0xFFFFFFFF
+                    expected_crc = int(expected_crc_hex, 16)
 
                     if actual_crc != expected_crc:
                         return (False, f"CRC mismatch for {filepath}")

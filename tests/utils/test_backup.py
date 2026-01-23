@@ -302,7 +302,10 @@ class TestBackupManager:
 
         assert backup_info.path == backup_path
         assert isinstance(backup_info.timestamp, datetime)
-        assert backup_info.size_mb > 0
+        # size_mb can be 0.0 for very small backups after rounding
+        # Verify actual file has non-zero size at byte level
+        assert backup_info.size_mb >= 0
+        assert backup_path.stat().st_size > 0
         assert backup_info.file_count == 3
         assert backup_info.is_valid is True
 

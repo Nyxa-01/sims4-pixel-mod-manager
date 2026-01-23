@@ -59,13 +59,15 @@ class TestGameProcessManager:
 
     def test_initialization(self, manager: GameProcessManager) -> None:
         """Test manager initialization."""
-        assert manager.close_launchers is False
+        # Implementation uses _should_close_launchers as attribute name
+        assert manager._should_close_launchers is False
         assert manager._terminated_processes == []
 
     def test_initialization_with_launcher_close(self) -> None:
         """Test manager with launcher close enabled."""
-        manager = GameProcessManager(close_launchers=True)
-        assert manager.close_launchers is True
+        # Implementation uses should_close_launchers as constructor param
+        manager = GameProcessManager(should_close_launchers=True)
+        assert manager._should_close_launchers is True
 
     def test_context_manager(self, manager: GameProcessManager) -> None:
         """Test context manager protocol."""
@@ -229,23 +231,29 @@ class TestGameProcessManager:
         with pytest.raises(GameProcessError, match="Insufficient permissions"):
             manager.close_game_safely()
 
+    @patch("src.utils.process_manager.GameProcessManager.wait_for_game_exit")
     @patch("psutil.process_iter")
     @patch("time.sleep")
     def test_close_game_safely_force_kill(
         self,
         mock_sleep: Mock,
         mock_process_iter: Mock,
+        mock_wait_for_exit: Mock,
         manager: GameProcessManager,
         mock_game_process: Mock,
     ) -> None:
         """Test force kill after graceful timeout."""
-        # Process doesn't exit gracefully, requires force kill
+        # Mock wait_for_game_exit to return False (timeout), triggering force kill
+        mock_wait_for_exit.return_value = False
+
+        # Call sequence:
+        # 1. get_game_processes() - initial detection
+        # 2. get_game_processes() - for remaining processes to force kill
+        # 3. is_game_running() - final verification (calls get_game_processes)
         mock_process_iter.side_effect = [
             [mock_game_process],  # Initial detection
-            [mock_game_process],  # Still running after terminate
-            [mock_game_process] * 20,  # Multiple checks during wait
-            [mock_game_process],  # Before force kill
-            [],  # After force kill
+            [mock_game_process],  # Remaining processes for force kill
+            [],  # Final verification - game is closed
         ]
 
         result = manager.close_game_safely(timeout=1)
@@ -275,7 +283,7 @@ class TestGameProcessManager:
 
     @patch("psutil.process_iter")
     @patch("time.sleep")
-    @patch("time.time")
+    @patch("src.utils.process_manager.time.time")
     def test_wait_for_game_exit_timeout(
         self,
         mock_time: Mock,
@@ -288,8 +296,11 @@ class TestGameProcessManager:
         # Game never exits
         mock_process_iter.return_value = [mock_game_process]
 
-        # Simulate time passing
-        mock_time.side_effect = [0, 11]  # Start, then past timeout
+        # Simulate time passing: first call returns 0 (start_time),
+        # subsequent calls return values that exceed timeout
+        # Use a list that provides enough values for multiple loop iterations
+        time_values = [0, 0, 11, 11, 11]  # Extra values to avoid StopIteration
+        mock_time.side_effect = time_values
 
         result = manager.wait_for_game_exit(timeout=10)
 

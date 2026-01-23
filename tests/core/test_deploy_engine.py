@@ -411,24 +411,26 @@ class TestDeployEngine:
         tmp_path: Path,
     ) -> None:
         """Test deployment rollback."""
-        # Create backup
+        # Create backup - files should be relative to mods_parent (where extraction occurs)
         backup_path = tmp_path / "backup.zip"
         original_file = tmp_path / "original.txt"
         original_file.write_text("original content")
 
+        # Backup contains files relative to Mods folder (not including Mods/ prefix)
         with zipfile.ZipFile(backup_path, "w") as zf:
-            zf.write(original_file, "Mods/original.txt")
+            zf.write(original_file, "original.txt")
 
         # Create deployed directory to remove
         deployed = tmp_path / "Mods" / "ActiveMods"
         deployed.mkdir(parents=True)
         (deployed / "bad_file.txt").write_text("bad")
 
-        # Rollback
+        # Rollback extracts to deployed.parent (tmp_path / Mods)
         engine.rollback(backup_path, deployed)
 
         # Verify deployed removed and backup restored
         assert not deployed.exists()
+        # Extraction goes to deployed.parent, so original.txt ends up at tmp_path/Mods/original.txt
         restored = tmp_path / "Mods" / "original.txt"
         assert restored.exists()
 
