@@ -33,7 +33,7 @@ dev = [
     "pytest-asyncio>=0.21.1",
     "black>=23.11.0",
     "ruff>=0.1.6",
-    "mypy>=1.7.1",
+    "mypy>=1.20.1",
     "types-Pillow>=10.1.0",
 ]
 
