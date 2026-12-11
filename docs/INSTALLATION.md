@@ -21,7 +21,7 @@
 ### Option 1: Standalone Executable (Recommended)
 
 **Windows**:
-1. Download `Sims4ModManager-v1.0.0-Windows.exe` from [Releases](https://github.com/yourusername/sims4-mod-manager/releases)
+1. Download `Sims4ModManager-v1.0.0-Windows.exe` from [Releases](https://github.com/Nyxa-01/sims4-pixel-mod-manager/releases)
 2. Run the executable
 3. Follow the first-run setup wizard
 
@@ -49,7 +49,7 @@
 **Steps**:
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/sims4-mod-manager.git
+git clone https://github.com/Nyxa-01/sims4-pixel-mod-manager.git
 cd sims4-mod-manager
 
 # Create virtual environment
@@ -127,7 +127,7 @@ On first launch, the setup wizard will guide you through:
 
 ### Application won't start
 - Check logs in `~/.sims4_mod_manager/logs/error.log`
-- Report issues on [GitHub Issues](https://github.com/yourusername/sims4-mod-manager/issues)
+- Report issues on [GitHub Issues](https://github.com/Nyxa-01/sims4-pixel-mod-manager/issues)
 
 ---
 

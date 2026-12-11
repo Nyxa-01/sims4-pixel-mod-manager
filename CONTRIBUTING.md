@@ -36,7 +36,7 @@ We are committed to providing a welcoming and inclusive environment for all cont
 
 ### Enforcement
 
-Project maintainers will remove, edit, or reject comments, commits, code, issues, and other contributions that violate this Code of Conduct. Report violations to your.email@example.com.
+Project maintainers will remove, edit, or reject comments, commits, code, issues, and other contributions that violate this Code of Conduct. Report violations privately to the maintainer, [Nyxa-01](https://github.com/Nyxa-01) on GitHub.
 
 ## Getting Started
 
@@ -57,14 +57,14 @@ git clone https://github.com/YOUR_USERNAME/sims4-pixel-mod-manager.git
 cd sims4-pixel-mod-manager
 
 # 3. Add upstream remote
-git remote add upstream https://github.com/yourusername/sims4-pixel-mod-manager.git
+git remote add upstream https://github.com/Nyxa-01/sims4-pixel-mod-manager.git
 
 # 4. Verify remotes
 git remote -v
 # origin    https://github.com/YOUR_USERNAME/sims4-pixel-mod-manager.git (fetch)
 # origin    https://github.com/YOUR_USERNAME/sims4-pixel-mod-manager.git (push)
-# upstream  https://github.com/yourusername/sims4-pixel-mod-manager.git (fetch)
-# upstream  https://github.com/yourusername/sims4-pixel-mod-manager.git (push)
+# upstream  https://github.com/Nyxa-01/sims4-pixel-mod-manager.git (fetch)
+# upstream  https://github.com/Nyxa-01/sims4-pixel-mod-manager.git (push)
 ```
 
 ### Development Setup
@@ -603,9 +603,8 @@ Integrate with cloud storage (Dropbox, Google Drive, OneDrive):
 
 ## Questions?
 
-- **GitHub Discussions**: [Ask here](https://github.com/yourusername/sims4-pixel-mod-manager/discussions)
-- **Discord**: [Join server](https://discord.gg/your-invite)
-- **Email**: your.email@example.com
+- **GitHub Issues**: [Ask here](https://github.com/Nyxa-01/sims4-pixel-mod-manager/issues)
+- **Security issues**: report privately, see [SECURITY.md](SECURITY.md)
 
 ---
 

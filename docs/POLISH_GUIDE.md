@@ -509,7 +509,7 @@ class ErrorDialog:
     def open_help(self):
         """Open help documentation."""
         import webbrowser
-        webbrowser.open("https://github.com/yourusername/sims4-pixel-mod-manager/docs/USER_GUIDE.md")
+        webbrowser.open("https://github.com/Nyxa-01/sims4-pixel-mod-manager/docs/USER_GUIDE.md")
 ```
 
 ---

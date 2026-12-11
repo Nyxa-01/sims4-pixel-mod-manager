@@ -212,7 +212,7 @@ python scripts/build_installer.py --format deb    # Linux
 from utils.updater import Updater
 
 # Check on startup (silent)
-updater = Updater(owner="yourusername", repo="sims4_pixel_mod_manager")
+updater = Updater(owner="Nyxa-01", repo="sims4-pixel-mod-manager")
 updater.check_on_startup(root_window, silent=True)
 
 # Add to Help menu

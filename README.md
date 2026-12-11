@@ -4,12 +4,12 @@
 
 ### *Security-first mod management with 8-bit retro aesthetics*
 
-[![CI/CD Pipeline](https://github.com/yourusername/sims4-pixel-mod-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yourusername/sims4-pixel-mod-manager/actions)
-[![Codecov](https://codecov.io/gh/yourusername/sims4-pixel-mod-manager/branch/main/graph/badge.svg)](https://codecov.io/gh/yourusername/sims4-pixel-mod-manager)
+[![CI/CD Pipeline](https://github.com/Nyxa-01/sims4-pixel-mod-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/Nyxa-01/sims4-pixel-mod-manager/actions)
+[![Codecov](https://codecov.io/gh/Nyxa-01/sims4-pixel-mod-manager/branch/main/graph/badge.svg)](https://codecov.io/gh/Nyxa-01/sims4-pixel-mod-manager)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Downloads](https://img.shields.io/github/downloads/yourusername/sims4-pixel-mod-manager/total.svg)](https://github.com/yourusername/sims4-pixel-mod-manager/releases)
+[![Downloads](https://img.shields.io/github/downloads/Nyxa-01/sims4-pixel-mod-manager/total.svg)](https://github.com/Nyxa-01/sims4-pixel-mod-manager/releases)
 
 [Features](#-features) • [Installation](#-installation) • [Usage](#-usage) • [Documentation](#-documentation) • [Contributing](#-contributing)
 
@@ -88,9 +88,9 @@ Download the latest version for your platform:
 
 | Platform | Download | Size |
 |----------|----------|------|
-| 🪟 **Windows** | [Sims4ModManager.exe](https://github.com/yourusername/sims4-pixel-mod-manager/releases/latest) | ~40 MB |
-| 🍎 **macOS** | [Sims4ModManager.dmg](https://github.com/yourusername/sims4-pixel-mod-manager/releases/latest) | ~45 MB |
-| 🐧 **Linux** | [Sims4ModManager.deb](https://github.com/yourusername/sims4-pixel-mod-manager/releases/latest) | ~35 MB |
+| 🪟 **Windows** | [Sims4ModManager.exe](https://github.com/Nyxa-01/sims4-pixel-mod-manager/releases/latest) | ~40 MB |
+| 🍎 **macOS** | [Sims4ModManager.dmg](https://github.com/Nyxa-01/sims4-pixel-mod-manager/releases/latest) | ~45 MB |
+| 🐧 **Linux** | [Sims4ModManager.deb](https://github.com/Nyxa-01/sims4-pixel-mod-manager/releases/latest) | ~35 MB |
 
 **Windows:**
 ```powershell
@@ -129,7 +129,7 @@ See [QUICKSTART.md](QUICKSTART.md) for the fastest setup method.
 #### Detailed Installation
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/sims4-pixel-mod-manager.git
+git clone https://github.com/Nyxa-01/sims4-pixel-mod-manager.git
 cd sims4-pixel-mod-manager
 
 # Create virtual environment
@@ -373,9 +373,8 @@ chmod +x /usr/bin/sims4modmanager
 ### Getting Help
 
 1. **Check Docs**: [User Guide](docs/USER_GUIDE.md) • [FAQ](docs/USER_GUIDE.md#faq)
-2. **Search Issues**: [GitHub Issues](https://github.com/yourusername/sims4-pixel-mod-manager/issues)
-3. **Ask Community**: [Discord](https://discord.gg/your-server) • [Reddit](https://reddit.com/r/sims4modmanager)
-4. **Report Bug**: Use [bug report template](.github/ISSUE_TEMPLATE/bug_report.yml)
+2. **Search Issues**: [GitHub Issues](https://github.com/Nyxa-01/sims4-pixel-mod-manager/issues)
+3. **Report Bug**: Use [bug report template](.github/ISSUE_TEMPLATE/bug_report.yml)
 
 ## 📚 Documentation
 
@@ -408,7 +407,7 @@ git clone https://github.com/YOUR_USERNAME/sims4-pixel-mod-manager.git
 cd sims4-pixel-mod-manager
 
 # Add upstream remote
-git remote add upstream https://github.com/yourusername/sims4-pixel-mod-manager.git
+git remote add upstream https://github.com/Nyxa-01/sims4-pixel-mod-manager.git
 
 # Create virtual environment
 python -m venv venv
@@ -448,7 +447,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines.
 ## 🏆 Credits
 
 ### Core Team
-- **[Your Name]** - *Creator & Lead Developer* - [@yourusername](https://github.com/yourusername)
+- **Luxcordia** - *Creator & Lead Developer* - [Nyxa-01](https://github.com/Nyxa-01)
 
 ### Special Thanks
 - **Press Start 2P Font** - [codeman38](https://www.fontspace.com/codeman38)
@@ -468,21 +467,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines.
 
 This project is licensed under the **MIT License** - see [LICENSE](LICENSE) file for details.
 
-```
-MIT License
-
-Copyright (c) 2026 PixelWorks
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-```
+Copyright (c) 2026 Luxcordia.
 
 ## ⚠️ Disclaimer
 
@@ -505,9 +490,8 @@ If you find this tool useful, consider:
 
 ## 📮 Contact
 
-- **GitHub Issues**: [Report bugs or request features](https://github.com/yourusername/sims4-pixel-mod-manager/issues)
-- **GitHub Discussions**: [Ask questions or share ideas](https://github.com/yourusername/sims4-pixel-mod-manager/discussions)
-- **Email**: your.email@example.com
+- **GitHub Issues**: [Report bugs or request features](https://github.com/Nyxa-01/sims4-pixel-mod-manager/issues)
+- **Security issues**: report privately, see [SECURITY.md](SECURITY.md)
 
 ---
 
