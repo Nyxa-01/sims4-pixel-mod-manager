@@ -36,7 +36,7 @@ Complete step-by-step guide for managing your Sims 4 mods with confidence.
 ### Installation
 
 #### Windows
-1. Download `Sims4ModManager-Setup.exe` from [Releases](https://github.com/yourusername/sims4-pixel-mod-manager/releases)
+1. Download `Sims4ModManager-Setup.exe` from [Releases](https://github.com/Nyxa-01/sims4-pixel-mod-manager/releases)
 2. Run installer (Windows Defender may show warning - click "More info" → "Run anyway")
 3. Follow installation wizard
 4. Launch from Start Menu or Desktop shortcut
@@ -59,7 +59,7 @@ xattr -cr /Applications/Sims4ModManager.app
 #### Linux (Debian/Ubuntu)
 ```bash
 # Download DEB package
-wget https://github.com/yourusername/sims4-pixel-mod-manager/releases/latest/sims4modmanager_1.0.0_amd64.deb
+wget https://github.com/Nyxa-01/sims4-pixel-mod-manager/releases/latest/sims4modmanager_1.0.0_amd64.deb
 
 # Install
 sudo dpkg -i sims4modmanager_1.0.0_amd64.deb
@@ -750,7 +750,7 @@ A: Not all conflicts are harmful. Test in-game and ignore if working.
 A: Reduce max scans per operation (Settings → Performance → Batch Size). Consider pruning old mods.
 
 **Q: Update check not working.**
-A: Check internet connection. Verify GitHub API access: `https://api.github.com/repos/yourusername/sims4-pixel-mod-manager/releases/latest`
+A: Check internet connection. Verify GitHub API access: `https://api.github.com/repos/Nyxa-01/sims4-pixel-mod-manager/releases/latest`
 
 ---
 
@@ -896,18 +896,12 @@ mv ~/.config/Sims4ModManager/config.json ~/.config/Sims4ModManager/config.json.b
 ### Getting Additional Help
 
 1. **GitHub Issues:**
-   - [Search existing issues](https://github.com/yourusername/sims4-pixel-mod-manager/issues)
-   - [Create new issue](https://github.com/yourusername/sims4-pixel-mod-manager/issues/new/choose)
+   - [Search existing issues](https://github.com/Nyxa-01/sims4-pixel-mod-manager/issues)
+   - [Create new issue](https://github.com/Nyxa-01/sims4-pixel-mod-manager/issues/new/choose)
    - Include logs and screenshots
 
-2. **Discord Community:**
-   - [Join server](https://discord.gg/your-invite)
-   - #support channel
-   - Share your setup details
-
-3. **Email Support:**
-   - your.email@example.com
-   - Include app version, OS, error messages
+2. **Security problems:**
+   - Report privately, see [SECURITY.md](../SECURITY.md)
 
 ---
 
@@ -956,11 +950,11 @@ mv ~/.config/Sims4ModManager/config.json ~/.config/Sims4ModManager/config.json.b
 
 ---
 
-**Need more help?** Visit the [GitHub repository](https://github.com/yourusername/sims4-pixel-mod-manager) or join our [Discord community](https://discord.gg/your-invite).
+**Need more help?** Visit the [GitHub repository](https://github.com/Nyxa-01/sims4-pixel-mod-manager).
 
-**Found a bug?** [Report it here](https://github.com/yourusername/sims4-pixel-mod-manager/issues/new?template=bug_report.yml).
+**Found a bug?** [Report it here](https://github.com/Nyxa-01/sims4-pixel-mod-manager/issues/new?template=bug_report.yml).
 
-**Have a feature idea?** [Suggest it here](https://github.com/yourusername/sims4-pixel-mod-manager/issues/new?template=feature_request.yml).
+**Have a feature idea?** [Suggest it here](https://github.com/Nyxa-01/sims4-pixel-mod-manager/issues/new?template=feature_request.yml).
 
 ---
 

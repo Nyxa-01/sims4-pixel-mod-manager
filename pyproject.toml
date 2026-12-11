@@ -2,7 +2,7 @@
 name = "sims4-pixel-mod-manager"
 version = "1.0.0"
 description = "8-bit retro mod manager with alphabetical load order control"
-authors = [{name = "Chris", email = "chris@example.com"}]
+authors = [{name = "Luxcordia"}]
 license = {text = "MIT"}
 readme = "README.md"
 requires-python = ">=3.10"
@@ -41,9 +41,9 @@ dev = [
 sims4-modmgr = "sims4_pixel_mod_manager.main:main"
 
 [project.urls]
-Homepage = "https://github.com/yourusername/sims4-pixel-mod-manager"
-Repository = "https://github.com/yourusername/sims4-pixel-mod-manager"
-Issues = "https://github.com/yourusername/sims4-pixel-mod-manager/issues"
+Homepage = "https://github.com/Nyxa-01/sims4-pixel-mod-manager"
+Repository = "https://github.com/Nyxa-01/sims4-pixel-mod-manager"
+Issues = "https://github.com/Nyxa-01/sims4-pixel-mod-manager/issues"
 
 [build-system]
 requires = ["setuptools>=68.0"]

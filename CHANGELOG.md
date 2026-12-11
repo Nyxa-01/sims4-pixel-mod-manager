@@ -186,7 +186,7 @@ test(integration): Add full deployment workflow test
 
 ## Links
 
-- [GitHub Repository](https://github.com/yourusername/sims4_pixel_mod_manager)
-- [Issue Tracker](https://github.com/yourusername/sims4_pixel_mod_manager/issues)
-- [Releases](https://github.com/yourusername/sims4_pixel_mod_manager/releases)
+- [GitHub Repository](https://github.com/Nyxa-01/sims4-pixel-mod-manager)
+- [Issue Tracker](https://github.com/Nyxa-01/sims4-pixel-mod-manager/issues)
+- [Releases](https://github.com/Nyxa-01/sims4-pixel-mod-manager/releases)
 - [Contributing Guide](CONTRIBUTING.md)
